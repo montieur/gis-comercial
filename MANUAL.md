@@ -1,7 +1,8 @@
 # Manual de uso · Mapa CONIAPE Pernambuco
 
-**Endereço do mapa:** https://montieur.github.io/coniape-mapa-pe/
-**Repositório:** https://github.com/montieur/coniape-mapa-pe
+- **Mapa:** https://montieur.github.io/coniape-mapa-pe/ (computador e smartphone)
+- **Manual em PDF:** [Manual_CONIAPE_PE.pdf](https://montieur.github.io/coniape-mapa-pe/dados/Manual_CONIAPE_PE.pdf)
+- **Repositório:** https://github.com/montieur/coniape-mapa-pe
 
 O mapa mostra, para os **40 municípios de Pernambuco atendidos pelo CONIAPE**, a área urbana e a extensão de **vias transitáveis por veículo dentro das manchas urbanas**, que é a base de quantitativos do mapeamento 360°. Os outros 145 municípios de PE aparecem em cinza só para referência.
 
@@ -16,15 +17,18 @@ O mapa mostra, para os **40 municípios de Pernambuco atendidos pelo CONIAPE**, 
 
 ### A tela
 
+![Tela inicial do mapa no computador](docs/img/01_visao_geral.png)
+*Tela inicial: painel à esquerda, mapa à direita, com os 40 municípios coloridos por km de vias transitáveis.*
+
 | Área | O que tem |
 |---|---|
-| **Cabeçalho** | Título e o botão **Relatório geral**, que baixa o PDF com os 40 municípios |
+| **Cabeçalho** | Título e os botões **Manual** (esta janela), **Dados** (downloads) e **Relatório geral** (PDF com os 40 municípios) |
 | **Resumo** | Totais do CONIAPE em PE: municípios, km² urbanos e km de vias transitáveis |
 | **Busca e indicador** | Campo para achar um município e escolha da variável que colore o mapa |
 | **Lista** | Municípios ranqueados pelo indicador escolhido, com barra comparativa |
 | **Mapa** | Municípios coloridos, áreas urbanas (laranja) e vias (vermelho) |
 
-No celular, o mapa fica em cima e o painel embaixo, e a legenda começa recolhida.
+No smartphone a tela muda ([veja abaixo](#no-smartphone)).
 
 ### Escolher o indicador
 
@@ -37,6 +41,9 @@ Em **Indicador**, escolha a variável que colore o mapa e ordena a lista:
 
 As cores vão de claro (menor) a escuro (maior), em 5 faixas com a mesma quantidade de municípios. Os limites das faixas aparecem na legenda.
 
+![Mapa colorido por densidade de vias](docs/img/02_indicador_densidade.png)
+*Indicador "Densidade de vias": a lista passa a ser ranqueada por km/km² e a legenda mostra as novas faixas.*
+
 ### Encontrar um município
 
 - **Na lista:** clique no nome. Para ordenar, clique em **Município** (ordem alfabética) ou no cabeçalho do indicador (maior ou menor primeiro).
@@ -46,6 +53,9 @@ As cores vão de claro (menor) a escuro (maior), em 5 faixas com a mesma quantid
 Municípios em cinza estão fora do CONIAPE. Ao clicar num deles aparece um aviso.
 
 ### O detalhe do município
+
+![Detalhe de Caruaru](docs/img/03_detalhe_municipio.png)
+*Caruaru selecionado: contorno forte no mapa, vias em vermelho e o detalhe no painel.*
 
 Ao selecionar um município, o painel mostra:
 
@@ -68,9 +78,15 @@ No botão de camadas (canto superior direito do mapa):
 - **Áreas urbanas**: manchas urbanas do IBGE (laranja)
 - **Vias transitáveis**: aparecem com zoom ≥ 11, ou sempre para o município selecionado
 
+![Vias transitáveis no centro de Caruaru](docs/img/04_vias_zoom.png)
+*Zoom no centro de Caruaru: cada linha vermelha é um trecho de via transitável dentro da mancha urbana.*
+
 ### Baixar relatórios
 
 **Relatório de um município:** no detalhe, clique em **Baixar relatório** e escolha uma opção.
+
+![Janela de escolha do relatório](docs/img/05_baixar_relatorio.png)
+*Escolha do relatório de Bezerros: o oficial avisa que usa o critério antigo de vias.*
 
 | Opção | O que é |
 |---|---|
@@ -80,6 +96,52 @@ No botão de camadas (canto superior direito do mapa):
 **Relatório geral:** o botão no cabeçalho gera um PDF com o mapa de PE e a tabela dos 40 municípios: território, área urbana, vias transitáveis, valor original do CONIAPE, densidade e % urbano, com totais.
 
 Os PDFs são gerados no próprio navegador e precisam de internet para baixar o mapa base. Sem conexão, o PDF sai com fundo liso e um aviso.
+
+### Manual e dados dentro do mapa
+
+O botão **Manual** abre este manual numa janela sobre o mapa, com atalhos para as quatro partes. O botão **Dados** abre a mesma janela já na [Parte 3](#parte-3-baixar-os-dados). Em **Salvar em PDF** você baixa o manual completo, com os prints. Para fechar, use o **×**, a tecla **Esc** ou clique fora da janela.
+
+![Manual aberto dentro do mapa](docs/img/06_janela_manual.png)
+
+### No smartphone
+
+No celular, o mapa ocupa a tela toda e as informações ficam num **painel que desliza de baixo para cima**:
+
+- **Arraste a alça** (o traço no topo do painel) para cima ou para baixo, ou **toque nela** para alternar entre três alturas: recolhido (só os totais, mapa quase inteiro), meio e tela cheia.
+- Ao **tocar na busca**, o painel abre em tela cheia para o teclado não cobrir a lista.
+- Ao **escolher um município**, o painel vai para o meio: o município aparece enquadrado em cima e o detalhe embaixo.
+- A legenda começa recolhida; toque no título dela para abrir.
+- No cabeçalho, os botões mostram só os ícones: manual, dados e relatório geral.
+
+<img src="docs/img/07_celular_lista.png" width="260" alt="Celular: mapa e lista"> <img src="docs/img/08_celular_detalhe.png" width="260" alt="Celular: detalhe de Bezerros">
+
+<img src="docs/img/09_celular_mapa.png" width="260" alt="Celular: painel recolhido"> <img src="docs/img/10_celular_busca.png" width="260" alt="Celular: painel em tela cheia">
+
+*Da esquerda para a direita, de cima para baixo: painel no meio com a lista; detalhe de Bezerros; painel recolhido (mapa quase inteiro); painel em tela cheia.*
+
+### Instalar na tela inicial
+
+O mapa pode ser instalado como um aplicativo, com ícone próprio e abrindo em tela cheia, sem a barra do navegador:
+
+| Aparelho | Como instalar |
+|---|---|
+| **Android (Chrome)** | Abra o endereço do mapa, toque no menu **⋮** e em **Instalar app** (ou **Adicionar à tela inicial**) |
+| **iPhone / iPad (Safari)** | Abra o endereço do mapa, toque em **Compartilhar** (quadrado com seta) e em **Adicionar à Tela de Início** |
+| **Computador (Chrome / Edge)** | Clique no ícone de instalar, no fim da barra de endereço |
+
+O app instalado usa a internet como o site: os dados ficam sempre atualizados.
+
+### Links diretos
+
+Dá para compartilhar um link que já abre o mapa num estado específico:
+
+| Link | Abre |
+|---|---|
+| `…/coniape-mapa-pe/?mun=2604106` | Caruaru selecionado (use o código IBGE do município) |
+| `…/coniape-mapa-pe/?mun=2604106&zoom=15` | Caruaru com zoom 15 |
+| `…/coniape-mapa-pe/?ind=dens` | Mapa colorido por densidade de vias (`vias`, `urb`, `dens` ou `perc`) |
+| `…/coniape-mapa-pe/?mun=2601904&baixar` | Bezerros com a janela de relatório aberta |
+| `…/coniape-mapa-pe/?manual` | Manual aberto |
 
 ---
 
@@ -133,6 +195,7 @@ Todos os arquivos ficam na pasta [`dados/`](https://github.com/montieur/coniape-
 | [quantitativos_manchas.csv](https://montieur.github.io/coniape-mapa-pe/dados/quantitativos_manchas.csv) | Uma mancha urbana por linha |
 | [auditoria_vias_osm.csv](https://montieur.github.io/coniape-mapa-pe/dados/auditoria_vias_osm.csv) | Comparação CONIAPE × OSM por município |
 | [revisoes.json](https://montieur.github.io/coniape-mapa-pe/dados/revisoes.json) | Registro técnico das revisões: valores, critério, km por tipo de via, excluídas, manchas |
+| [Manual_CONIAPE_PE.pdf](https://montieur.github.io/coniape-mapa-pe/dados/Manual_CONIAPE_PE.pdf) | Este manual em PDF, com os prints |
 
 Todas as camadas estão em **SIRGAS 2000 / UTM zona 25S (EPSG:31985)**.
 
@@ -192,6 +255,8 @@ CONIAPE\MAPA_PE\
 | `aplicar_revisao_vias.py` / `aplicar_revisao_lote.py` | Grava as vias novas nos produtos UTM e em `revisoes.json` |
 | `build_data.py` | Gera o `data.js` do mapa e copia os PDFs oficiais |
 | `compilar_pacote.py` | Gera os ZIPs e CSVs de `dados/` |
+| `capturar_prints.py` | Tira os prints deste manual (`docs/img/`) e gera o PDF do manual, com o Edge headless |
+| `gerar_icones.py` | Gera os ícones PNG do app a partir de `icones/icone.svg` |
 | `auditoria/` | Scripts auxiliares da auditoria CONIAPE × OSM |
 
 ### Atualizar as vias de um município
@@ -212,6 +277,17 @@ Cuidados:
 - **Faça backup de `02_shape_utm`** antes de aplicar uma revisão. O valor original do CONIAPE fica preservado em `revisoes.json` mesmo depois de várias revisões.
 - O Overpass às vezes devolve erro 502/504 ou base desatualizada nos espelhos. Confira a data `base OSM` impressa no download.
 - Feche no QGIS as camadas de `02_shape_utm` antes de aplicar, ou ao menos não as edite enquanto o script roda.
+
+### Atualizar os prints e o PDF do manual
+
+Depois de mudar o mapa ou este manual, com o site servido localmente:
+
+```bat
+C:\Python314\python.exe -m http.server 8791 --directory C:\Users\usuario\Desktop\CONIAPE\MAPA_PE\03_mapa_html
+C:\Python314\python.exe -I build\capturar_prints.py http://localhost:8791
+```
+
+O script regrava os prints em `docs/img/` e o `dados/Manual_CONIAPE_PE.pdf`, gerado a partir de `manual.html`. Os prints de celular saem numa moldura de 390 × 844 px (`build/moldura_celular.html`).
 
 ### Publicar
 
