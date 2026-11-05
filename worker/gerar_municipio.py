@@ -7,7 +7,7 @@
 3. Recorte das vias nas manchas e medição em UTM (SIRGAS 2000, fuso do município)
 4. JSON no formato que o mapa lê, com a procedência de cada fonte (para a verificação de atualização)
 """
-import argparse, json, math, sys, time
+import argparse, json, math, os, sys, time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -170,18 +170,27 @@ def manchas_urbanas(urb_utm):
 
 
 # ------------------------------------------------------------------ OpenStreetMap
-def overpass(consulta, tentativas=5):
+class PrazoEsgotado(Exception):
+    """O prazo para baixar as vias rurais acabou (o Overpass estava lento demais)."""
+
+
+def overpass(consulta, tentativas=4, ate=None):
     ultimo = None
     for t in range(tentativas):
         for ep in OVERPASS:
+            if ate and time.time() > ate:
+                raise PrazoEsgotado()
             try:
-                r = requests.post(ep, data={"data": consulta}, headers=UA, timeout=(15, 200))   # (conexão, leitura)
+                r = requests.post(ep, data={"data": consulta}, headers=UA, timeout=(15, 120))   # (conexão, leitura)
                 if r.status_code == 200:
                     return r.json(), ep
                 ultimo = f"HTTP {r.status_code} em {ep}"
             except (requests.RequestException, ValueError) as e:
                 ultimo = f"{type(e).__name__} em {ep}"
-        log("  overpass:", ultimo, "- aguardando"); time.sleep(10 * (t + 1))
+        log("  overpass:", ultimo, "- aguardando")
+        if ate and time.time() + 10 * (t + 1) > ate:
+            raise PrazoEsgotado()
+        time.sleep(10 * (t + 1))
     raise RuntimeError(f"Overpass indisponível ({ultimo})")
 
 
@@ -199,17 +208,31 @@ def tiles_de(geoms_wgs, passo):
     return sorted(achados)
 
 
+PRAZO_RURAL_MIN = float(os.environ.get("GC_PRAZO_RURAL_MIN", "25"))   # tempo máximo só para as vias rurais
+
+
 def baixar_vias(manchas_wgs, rural_wgs=None):
-    """Vias OSM transitáveis dos quadrados que tocam as manchas urbanas e (se informado) a área rural."""
+    """Vias OSM transitáveis dos quadrados que tocam as manchas urbanas e (se informado) a área rural.
+    As urbanas são essenciais (sem elas o pedido falha). As rurais são um extra: se o Overpass estiver lento e o prazo
+    acabar, devolve rural_ok=False e o município sai sem as vias rurais (a exportação pode refazê-las depois)."""
     trabalho = [(TILE, t) for t in tiles_de(manchas_wgs, TILE)]
+    n_urbanos = len(trabalho)
     if rural_wgs:
         trabalho += [(TILE_RURAL, t) for t in tiles_de(rural_wgs, TILE_RURAL)]
     log(f"vias OSM: {len(trabalho)} consulta(s) ao Overpass")
     vias, bases, ep_usado = {}, [], None
+    rural_ok, fim_rural = True, None
     for k, (passo, (i, j)) in enumerate(trabalho, 1):
+        if k == n_urbanos + 1:
+            fim_rural = time.time() + PRAZO_RURAL_MIN * 60          # o prazo das rurais conta a partir daqui
         s, w, n, e = j * passo, i * passo, (j + 1) * passo, (i + 1) * passo
         q = f'[out:json][timeout:180];way["highway"~"^({TIPOS})$"]({s:.5f},{w:.5f},{n:.5f},{e:.5f});out tags geom;'
-        dados, ep_usado = overpass(q)
+        try:
+            dados, ep_usado = overpass(q, ate=fim_rural if k > n_urbanos else None)
+        except PrazoEsgotado:
+            log(f"  prazo de {PRAZO_RURAL_MIN:.0f} min para as vias rurais esgotado na consulta {k}/{len(trabalho)}: seguindo sem as vias rurais")
+            rural_ok = False
+            break
         bases.append((dados.get("osm3s") or {}).get("timestamp_osm_base"))
         for el in dados.get("elements", []):
             if el.get("geometry"):
@@ -219,10 +242,12 @@ def baixar_vias(manchas_wgs, rural_wgs=None):
     bases = [b for b in bases if b]
     fonte = {"base": min(bases) if bases else None, "consultado_em": agora(), "endpoint": ep_usado,
              "tiles": len(trabalho), "vias_total": len(vias)}
+    if not rural_ok:
+        fonte["rural_incompleto"] = True
     if manchas_wgs:     # área onde a conferência de atualização procura mudanças (só a urbana)
         fonte["bbox"] = [round(min(m.bounds[0] for m in manchas_wgs), 5), round(min(m.bounds[1] for m in manchas_wgs), 5),
                          round(max(m.bounds[2] for m in manchas_wgs), 5), round(max(m.bounds[3] for m in manchas_wgs), 5)]
-    return vias, fonte
+    return vias, fonte, rural_ok
 
 
 def motivo_exclusao(t):
@@ -287,7 +312,9 @@ def gerar(cd, cache, saida=None, exportar_em=None, reutilizar=None):
             log(f"área rural grande demais ({n_rurais} consultas): as vias rurais não serão geradas")
             rural_wgs, vias_rurais_geradas = [], False
 
-    vias_osm, fonte_osm = baixar_vias([] if reutilizar else polys_wgs, rural_wgs)
+    vias_osm, fonte_osm, rural_ok = baixar_vias([] if reutilizar else polys_wgs, rural_wgs)
+    if rural_wgs and not rural_ok:
+        vias_rurais_geradas = False
 
     nomes, idx_nome, tipos, idx_tipo = [], {}, [], {}
     segs = []                                  # [índice do nome, km, [x,y,x,y...], índice do tipo]
@@ -310,7 +337,7 @@ def gerar(cd, cache, saida=None, exportar_em=None, reutilizar=None):
             km_mancha[nome_m] += km_real
         segs = reutilizar["vias"]
 
-    rural_prep = prep(rural_utm) if not rural_utm.is_empty else None
+    rural_prep = prep(rural_utm) if vias_rurais_geradas and not rural_utm.is_empty else None
     for el in vias_osm.values():
         tags = el.get("tags") or {}
         linha = transform(to_utm, LineString([(p["lon"], p["lat"]) for p in el["geometry"]]))
