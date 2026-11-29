@@ -18,11 +18,11 @@ O **GIS Comercial**, da **GIS Comercial**, mostra para qualquer município do Br
 ### A tela
 
 ![Tela inicial do mapa no computador](docs/img/01_visao_geral.png)
-*Tela inicial: painel à esquerda, mapa à direita, com os 39 municípios coloridos por km de vias transitáveis.*
+*Tela inicial: painel à esquerda, mapa à direita, com os municípios da base coloridos por km de vias transitáveis. Quando dois nomes se sobrepõem, aparece o do município com mais vias; os outros surgem ao aproximar.*
 
 | Área | O que tem |
 |---|---|
-| **Cabeçalho** | Marca GIS Comercial, título e os botões **Manual** (esta janela), **Dados** (downloads) e **Relatório de municípios** (PDF único com os municípios que você escolher) |
+| **Cabeçalho** | Marca GIS Comercial, título e o botão **Relatório de municípios** (PDF único com os municípios que você escolher) |
 | **Resumo** | Totais da base: municípios, km² urbanos e km de vias transitáveis |
 | **Busca e indicador** | Campo para achar um município e escolha da variável que colore o mapa |
 | **Lista** | Municípios ranqueados pelo indicador escolhido, com barra comparativa |
@@ -95,7 +95,7 @@ Se não der para conferir (por exemplo, o servidor do OpenStreetMap fora do ar),
 
 Ao selecionar um município, o painel mostra:
 
-- **Área urbana** e **vias transitáveis** em destaque, com a posição entre os 39 (ex.: "3º de 39 no CONIAPE")
+- **Área urbana** e **vias transitáveis** em destaque, com a posição na base (ex.: "6º de 66 na base")
 - **Vias, critério CONIAPE original**: o número antigo, para comparação ([veja a Parte 2](#parte-2-entender-os-números))
 - **Não transitáveis excluídas**: km de vias privadas, estacionamentos e garagens que ficaram de fora
 - Densidade, % urbano, território (área oficial IBGE e área planimétrica UTM), setores urbanos e número de manchas
@@ -160,9 +160,9 @@ O PDF já vem com marcadores (o índice lateral do leitor de PDF) para pular dir
 
 Os PDFs são gerados no próprio navegador e precisam de internet para baixar o mapa base. Sem conexão, o PDF sai com fundo liso e um aviso.
 
-### Manual e dados dentro do mapa
+### Manual dentro do mapa
 
-O botão **Manual** abre este manual numa janela sobre o mapa, com atalhos para as quatro partes. O botão **Dados** abre a mesma janela já na [Parte 3](#parte-3-baixar-os-dados). Em **Salvar em PDF** você baixa o manual completo, com os prints. Para fechar, use o **×**, a tecla **Esc** ou clique fora da janela.
+O link `…/gis-comercial/?manual` abre este manual numa janela sobre o mapa, com atalhos para as quatro partes (os botões **Manual** e **Dados** do cabeçalho estão ocultos por enquanto). Em **Salvar em PDF** você baixa o manual completo, com os prints. Para fechar, use o **×**, a tecla **Esc** ou clique fora da janela.
 
 ![Manual aberto dentro do mapa](docs/img/06_janela_manual.png)
 

@@ -178,7 +178,7 @@
     byCode[cd].verif = {estado: ativo ? (tipo === 'verificar' ? 'conferindo' : 'andamento') : 'ok', verificacao: r.verificacao, mensagem: r.mensagem};
     if (ativo) acompanhar(cd, r.pedido.id, tipo);
   }
-  /* ================= cartão "Baixar dados GIS" (SHP, KML, KMZ) ================= */
+  /* ================= cartão "Baixar dados GIS" (SHP, KMZ) ================= */
   const tamanho = b => b >= 1e6 ? (b / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
   const NOMES_CAMADAS = {limite_municipal: 'Limite do município', area_urbana: 'Área urbana', area_rural: 'Área rural', vias_urbanas: 'Vias urbanas', vias_rurais: 'Vias rurais'};
   function cartaoArquivos(m) {
