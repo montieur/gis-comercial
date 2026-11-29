@@ -70,4 +70,4 @@ Depois, abra http://localhost:8791. Sem `config.js` preenchido, o mapa funciona 
 
 ## Dados e créditos
 
-Malha municipal e setores censitários: IBGE · Vias: © colaboradores do OpenStreetMap (ODbL) · Imagem de satélite: Esri · Base de origem: CONIAPE · Desenvolvido .
+Malha municipal e setores censitários: IBGE · Vias: © colaboradores do OpenStreetMap (ODbL) · Imagem de satélite: Esri · Base de origem: CONIAPE.

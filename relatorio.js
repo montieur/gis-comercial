@@ -1,16 +1,16 @@
 /* Relatórios PDF gerados no navegador (jsPDF). Usa os globais D, CO, byCode, fmt, slug e toast do index.html. */
-const ACCENT = [5, 119, 189];                    // azul GIS Comercial (#0577bd) para cabeçalhos de tabela
-const NAVY = [16, 54, 90];                       // azul-marinho do logotipo
-const MARCA = [[2, 156, 254], [40, 176, 229], [108, 216, 182], [144, 236, 158]];   // paleta GIS Comercial
+const ACCENT = [15, 110, 140];                   // azul-petróleo (#0f6e8c) para cabeçalhos de tabela
+const NAVY = [11, 74, 99];                       // azul-petróleo escuro do cabeçalho (#0b4a63)
+const MARCA = [[11, 74, 99], [15, 110, 140], [42, 163, 184], [127, 211, 221]];   // faixa do cabeçalho (paleta do app)
 let LOGO = null;                                 // logotipo em PNG, preparado uma vez a partir do SVG
 async function prepararLogo() {
   if (LOGO !== null) return;
   LOGO = await new Promise(res => {
     const im = new Image();
-    im.onload = () => { const cv = Object.assign(document.createElement('canvas'), {width: 364, height: 334});
-      cv.getContext('2d').drawImage(im, 0, 0, 364, 334); try { res(cv.toDataURL('image/png')); } catch (e) { res(''); } };
+    im.onload = () => { const cv = Object.assign(document.createElement('canvas'), {width: 256, height: 256});
+      cv.getContext('2d').drawImage(im, 0, 0, 256, 256); try { res(cv.toDataURL('image/png')); } catch (e) { res(''); } };
     im.onerror = () => res('');
-    im.src = 'icones/logo-mark.svg';
+    im.src = 'icones/logo-mark.svg?v=f505c4a6';
   });
 }
 /* mapas base dos relatórios (o usuário escolhe; todos liberam CORS para o canvas). Camadas de cima = rótulos. */
@@ -34,17 +34,16 @@ function pdfHeader(doc, title, sub) {
   doc.setFillColor(...NAVY); doc.rect(0, 0, 210, 22, 'F');
   MARCA.forEach((c, i) => { doc.setFillColor(...c); doc.rect(i * 52.5, 22, 52.5, 1.2, 'F'); });   // faixa com as cores da marca
   const x = LOGO ? 25 : 14;
-  if (LOGO) doc.addImage(LOGO, 'PNG', 12, 5, 10.9, 10);
+  if (LOGO) doc.addImage(LOGO, 'PNG', 12, 6, 10, 10);
   doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(title, x, 10);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(doc.splitTextToSize(sub, 196 - x - 22)[0], x, 16.5);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('GIS Comercial', 196, 12, {align: 'right'});
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(doc.splitTextToSize(sub, 196 - x)[0], x, 16.5);
   doc.setFont('helvetica', 'normal'); doc.setTextColor(30);
 }
 function pdfFooter(doc) {
   const n = doc.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
     doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(120);
-    doc.text(`GIS Comercial · GIS Comercial · Área urbana: setores IBGE 2022 (CD_SIT 1-3) · Vias: OpenStreetMap, transitáveis por veículo, recortadas nas manchas`, 14, 285.5);
+    doc.text(`GIS Comercial · Área urbana: setores IBGE 2022 (CD_SIT 1-3) · Vias: OpenStreetMap, transitáveis por veículo, recortadas nas manchas`, 14, 285.5);
     doc.text(`Malha municipal IBGE 2024 · Medições em SIRGAS 2000 / UTM do fuso de cada município`, 14, 289);
     doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')} · pág. ${i}/${n}`, 196, 289, {align: 'right'});
   }

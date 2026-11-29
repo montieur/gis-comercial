@@ -15,7 +15,7 @@ from qgis.core import (QgsApplication, QgsVectorLayer, QgsFeature, QgsVectorFile
 
 app = QgsApplication([], False); app.initQgis()
 med_dir = Path(sys.argv[1])
-CONIAPE = Path(r"C:\Users\usuario\Desktop\CONIAPE")
+CONIAPE = Path(__file__).resolve().parents[3]   # pasta CONIAPE (03_mapa_html/build -> MAPA_PE -> CONIAPE)
 MP = CONIAPE / "MAPA_PE"
 vias = QgsVectorLayer(f"{MP / '02_shape_utm' / 'CONIAPE_PE_UTM25S.gpkg'}|layername=vias_urbanas", "vias", "ogr")
 mun = QgsVectorLayer(str(MP / "02_shape_utm" / "PE_Municipios_CONIAPE_UTM25S.gpkg"), "mun", "ogr")

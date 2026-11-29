@@ -14,7 +14,7 @@ from qgis.core import (QgsApplication, QgsVectorLayer, QgsFeature, QgsVectorFile
 
 app = QgsApplication([], False); app.initQgis()
 cd, novas_path, medicao_path = sys.argv[1:4]
-MP = Path(r"C:\Users\usuario\Desktop\CONIAPE\MAPA_PE")
+MP = Path(__file__).resolve().parents[2]
 GPKG_VIAS = MP / "02_shape_utm" / "CONIAPE_PE_UTM25S.gpkg"
 GPKG_MUN = MP / "02_shape_utm" / "PE_Municipios_CONIAPE_UTM25S.gpkg"
 med = json.loads(Path(medicao_path).read_text(encoding="utf-8"))

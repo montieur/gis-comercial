@@ -4,7 +4,7 @@
 - **Manual em PDF:** [Manual_GIS_Comercial.pdf](https://montieur.github.io/gis-comercial/dados/Manual_GIS_Comercial.pdf)
 - **Repositório:** https://github.com/montieur/gis-comercial
 
-O **GIS Comercial**, da **GIS Comercial**, mostra para qualquer município do Brasil a área urbana, a área rural e a extensão de **vias transitáveis por veículo dentro das manchas urbanas**, que é a base de quantitativos do mapeamento 360°. A base começou com os **39 municípios de Pernambuco do CONIAPE** e cresce a cada município pesquisado: quem pesquisa um município novo gera os dados na hora, e eles ficam guardados para todos. O mapa mostra só os municípios que já têm dados; os demais são encontrados pela busca.
+O **GIS Comercial** mostra para qualquer município do Brasil a área urbana, a área rural e a extensão de **vias transitáveis por veículo dentro das manchas urbanas**, que é a base de quantitativos do mapeamento 360°. A base começou com os **39 municípios de Pernambuco do CONIAPE** e cresce a cada município pesquisado: quem pesquisa um município novo gera os dados na hora, e eles ficam guardados para todos. O mapa mostra só os municípios que já têm dados; os demais são encontrados pela busca.
 
 - [Parte 1: Usar o mapa](#parte-1-usar-o-mapa)
 - [Parte 2: Entender os números](#parte-2-entender-os-números)
@@ -22,7 +22,7 @@ O **GIS Comercial**, da **GIS Comercial**, mostra para qualquer município do Br
 
 | Área | O que tem |
 |---|---|
-| **Cabeçalho** | Marca GIS Comercial, título e o botão **Relatório de municípios** (PDF único com os municípios que você escolher) |
+| **Cabeçalho** | Logo, título e o botão **Relatório de municípios** (PDF único com os municípios que você escolher) |
 | **Resumo** | Totais da base: municípios, km² urbanos e km de vias transitáveis |
 | **Busca e indicador** | Campo para achar um município e escolha da variável que colore o mapa |
 | **Lista** | Municípios ranqueados pelo indicador escolhido, com barra comparativa |
@@ -297,7 +297,7 @@ Todas as camadas estão em **SIRGAS 2000 / UTM zona 25S (EPSG:31985)**.
 - **QGIS 3.44 LTR (OSGeo4W)**, com `C:\OSGeo4W\bin\python-qgis-ltr.bat` para os scripts PyQGIS
 - **Python 3** (`C:\Python314\python.exe`) para os scripts sem QGIS
 - **Git** e **GitHub CLI** (`gh`) logado na conta `montieur`
-- Pastas de origem do CONIAPE em `Desktop\CONIAPE` (uma por município, com `quantitativos.json` e os KMLs)
+- Pastas de origem do CONIAPE na pasta `CONIAPE` (dois níveis acima de `MAPA_PE_mapa_html`) (uma por município, com `quantitativos.json` e os KMLs)
 
 ### Estrutura de pastas
 
@@ -376,7 +376,7 @@ Cuidados:
 Depois de mudar o mapa ou este manual, com o site servido localmente:
 
 ```bat
-C:\Python314\python.exe -m http.server 8791 --directory C:\Users\usuario\Desktop\CONIAPE\MAPA_PE\03_mapa_html
+C:\Python314\python.exe -m http.server 8791 --directory .
 C:\Python314\python.exe -I build\capturar_prints.py http://localhost:8791
 ```
 
@@ -401,4 +401,4 @@ O GitHub Pages atualiza o site em 1 a 2 minutos. O `build_data.py` grava uma ver
 
 ---
 
-*GIS Comercial · Dados: IBGE (malha municipal 2024, setores censitários 2022), OpenStreetMap (© colaboradores OSM, ODbL), CONIAPE.*
+*Dados: IBGE (malha municipal 2024, setores censitários 2022), OpenStreetMap (© colaboradores OSM, ODbL), CONIAPE.*

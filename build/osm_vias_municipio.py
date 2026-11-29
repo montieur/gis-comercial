@@ -9,7 +9,7 @@ de acesso para o filtro de vias_transitaveis_mancha.py.
 import json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
-CONIAPE = Path(r"C:\Users\usuario\Desktop\CONIAPE")
+CONIAPE = Path(__file__).resolve().parents[3]   # pasta CONIAPE (03_mapa_html/build -> MAPA_PE -> CONIAPE)
 # tipos de highway presentes nos KMLs de vias do CONIAPE
 TIPOS = "trunk|primary|secondary|tertiary|unclassified|residential|living_street|service"
 ENDPOINTS = ("https://overpass.openstreetmap.fr/api/interpreter", "https://z.overpass-api.de/api/interpreter",
@@ -37,7 +37,7 @@ for tentativa in range(3):
     for ep in ENDPOINTS:
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(),
-                                         headers={"User-Agent": "GIS Comercial-CONIAPE/1.0"})
+                                         headers={"User-Agent": "GIS-Comercial/1.0 (+https://github.com/montieur/gis-comercial)"})
             data = json.load(urllib.request.urlopen(req, timeout=300))
             print("endpoint:", ep); break
         except Exception as e:

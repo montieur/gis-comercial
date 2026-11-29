@@ -7,7 +7,7 @@ from qgis.core import (QgsApplication, QgsVectorLayer, QgsCoordinateReferenceSys
 app = QgsApplication([], False); app.initQgis()
 src, pasta, out = sys.argv[1:4]
 utm = QgsCoordinateReferenceSystem("EPSG:31985")
-base = Path(r"C:\Users\usuario\Desktop\CONIAPE") / pasta
+base = Path(__file__).resolve().parents[4] / pasta
 vias = QgsVectorLayer(src, "v", "ogr")
 tr = QgsCoordinateTransform(vias.crs(), utm, QgsProject.instance())
 urb = QgsVectorLayer(str(base / "01_area_urbana.kml"), "u", "ogr")

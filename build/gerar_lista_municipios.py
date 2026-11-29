@@ -10,7 +10,7 @@ import requests
 
 dest = Path(__file__).resolve().parent.parent / "dados" / "municipios_ibge.json"
 r = requests.get("https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado&orderBy=nome",
-                 headers={"User-Agent": "GIS-Comercial/1.0 (GIS Comercial)"}, timeout=120)
+                 headers={"User-Agent": "GIS-Comercial/1.0 (+https://github.com/montieur/gis-comercial)"}, timeout=120)
 r.raise_for_status()
 lista = [[str(m["municipio-id"]), m["municipio-nome"], m["UF-sigla"]] for m in r.json()]
 dest.write_text(json.dumps(lista, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

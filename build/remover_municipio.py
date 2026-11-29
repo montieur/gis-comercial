@@ -13,7 +13,7 @@ from qgis.core import (QgsApplication, QgsVectorLayer, QgsVectorFileWriter, QgsC
 
 app = QgsApplication([], False); app.initQgis()
 cd = sys.argv[1]
-MP = Path(r"C:\Users\usuario\Desktop\CONIAPE\MAPA_PE")
+MP = Path(__file__).resolve().parents[2]
 G = MP / "02_shape_utm" / "CONIAPE_PE_UTM25S.gpkg"
 filtro = f"\"CD_MUN\" = '{cd}'"
 

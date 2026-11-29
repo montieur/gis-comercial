@@ -19,7 +19,7 @@ idx = QgsSpatialIndex(vias.getFeatures())
 
 def manchas():
     """Uma mancha por subpasta de Distritos/ (com o nome do quantitativos.txt); senão, o KML geral."""
-    base = Path(r"C:\Users\usuario\Desktop\CONIAPE") / pasta
+    base = Path(__file__).resolve().parents[3] / pasta
     subs = sorted((base / "Distritos").glob("*/area_urbana.kml")) if (base / "Distritos").exists() else []
     alvos = [(s, s.parent) for s in subs] or [(base / "01_area_urbana.kml", None)]
     for kml, d in alvos:

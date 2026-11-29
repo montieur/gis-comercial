@@ -16,7 +16,7 @@ from qgis.PyQt.QtCore import QVariant
 app = QgsApplication([], False); app.initQgis()
 src, pasta, cd, out_gpkg, out_json = sys.argv[1:6]
 UTM = QgsCoordinateReferenceSystem("EPSG:31985")
-base = Path(r"C:\Users\usuario\Desktop\CONIAPE") / pasta
+base = Path(__file__).resolve().parents[3] / pasta
 
 # ---- o que um veículo NÃO percorre (fica de fora e é contabilizado no relatório)
 def motivo_exclusao(t):

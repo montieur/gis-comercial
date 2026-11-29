@@ -21,7 +21,7 @@ from shapely.ops import transform, unary_union
 from shapely.prepared import prep
 
 VERSAO = 1
-UA = {"User-Agent": "GIS-Comercial/1.0 (GIS Comercial; geoprocessamento)"}
+UA = {"User-Agent": "GIS-Comercial/1.0 (+https://github.com/montieur/gis-comercial)"}
 IBGE_SETORES = ("https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/"
                 "malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/gpkg/UF")
 IBGE_API = "https://servicodados.ibge.gov.br/api"

@@ -2,7 +2,7 @@
 import csv, json, sys
 from pathlib import Path
 
-root = Path(r"C:\Users\usuario\Desktop\CONIAPE")
+root = Path(__file__).resolve().parents[3]   # pasta CONIAPE (03_mapa_html/build -> MAPA_PE -> CONIAPE)
 out = root / "MAPA_PE" / "01_dados"
 out.mkdir(parents=True, exist_ok=True)
 

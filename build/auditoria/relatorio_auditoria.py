@@ -1,6 +1,6 @@
 import csv, json
 from pathlib import Path
-C = Path(r"C:\Users\usuario\Desktop\CONIAPE"); A = C / "MAPA_PE/01_dados/auditoria_vias"
+C = Path(__file__).resolve().parents[4]; A = C / "MAPA_PE/01_dados/auditoria_vias"
 rows = []
 for q in sorted(C.glob("[0-9][0-9]_*/quantitativos.json")):
     Q = json.loads(q.read_text(encoding="utf-8"))

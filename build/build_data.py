@@ -4,8 +4,11 @@ Uso:  python -I build_data.py
 Entradas: ../../01_dados/web_*.geojson, distritos.json  (exportados do QGIS)
 Saídas:   ../data.js  e  ../relatorios/*.pdf
 """
-import hashlib, json, re, shutil
+import hashlib, json, re, shutil, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from descaracterizar_pdf import descaracterizar
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
@@ -35,6 +38,7 @@ for d in CONIAPE.iterdir():
     pdfs = list(d.glob("Relatorio_*_PE.pdf"))
     if code.startswith("26") and pdfs:
         shutil.copy2(pdfs[0], rel_dir / pdfs[0].name)
+        descaracterizar(rel_dir / pdfs[0].name)   # sem a marca da empresa no rodapé
         pdf_by_code[code] = pdfs[0].name
 
 mun = []

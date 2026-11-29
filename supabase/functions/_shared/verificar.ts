@@ -20,7 +20,7 @@ export const ENDPOINTS = [
   "https://overpass.openstreetmap.fr/api/interpreter", "https://z.overpass-api.de/api/interpreter",
   "https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
 ];
-const UA = { "User-Agent": "GIS-Comercial/1.0 (GIS Comercial; geoprocessamento)" };
+const UA = { "User-Agent": "GIS-Comercial/1.0 (+https://github.com/montieur/gis-comercial)" };
 
 const com_tempo = (ms: number) => AbortSignal.timeout(ms);
 
