@@ -1,7 +1,7 @@
 {
   "name": "GIS Comercial",
   "short_name": "GIS Comercial",
-  "description": "Pesquise qualquer município do Brasil: área urbana, área rural e vias transitáveis, com download em PDF, Shapefile, KML e KMZ.",
+  "description": "Pesquise qualquer município do Brasil: área urbana, área rural e vias transitáveis, com relatório em PDF e download em Shapefile e KMZ.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

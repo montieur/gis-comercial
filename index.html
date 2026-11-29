@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#029cfe">
-<meta name="description" content="Pesquise qualquer município do Brasil: área urbana, área rural e vias transitáveis, com download em PDF, Shapefile, KML e KMZ.">
+<meta name="description" content="Pesquise qualquer município do Brasil: área urbana, área rural e vias transitáveis, com relatório em PDF e download em Shapefile e KMZ.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GIS Comercial">
 <meta property="og:title" content="GIS Comercial">
-<meta property="og:description" content="Pesquise qualquer município do Brasil: área urbana, área rural e vias transitáveis, com download em PDF, Shapefile, KML e KMZ.">
+<meta property="og:description" content="Pesquise qualquer município do Brasil: área urbana, área rural e vias transitáveis, com relatório em PDF e download em Shapefile e KMZ.">
 <meta property="og:url" content="https://montieur.github.io/gis-comercial/">
+<meta property="og:image" content="https://montieur.github.io/gis-comercial/icones/og-imagem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa do GIS Comercial com os municípios da base coloridos pelo total de vias transitáveis">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
@@ -65,7 +71,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px
 .brand h1{font-size:15.5px;margin:0;font-weight:680;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .sp{flex:1}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
 .btn:hover{background:var(--hover)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.primary:hover{filter:brightness(1.07)}
@@ -478,7 +484,7 @@ function registrarRotuloMun(m, base) {
   const r = rotulos[m.c];
   if (r) (r.base ? labels : labelsCinza).removeLayer(r.t);
   const ll = layerByCode[m.c].getCenter();
-  rotulos[m.c] = {base, ll, t: L.tooltip({permanent: true, direction: 'center', className: base ? 'mlabel' : 'mlabel off', interactive: false}).setLatLng(ll).setContent(m.n)};
+  rotulos[m.c] = {base, ll, peso: (base ? 1e9 : 0) + (m.vias || 0), t: L.tooltip({permanent: true, direction: 'center', className: base ? 'mlabel' : 'mlabel off', interactive: false}).setLatLng(ll).setContent(m.n)};
 }
 D.mun.forEach(m => registrarRotuloMun(m, !!m.co));
 window.registrarRotulo = (m, base) => { registrarRotuloMun(m, base); syncLabels(); };
@@ -495,6 +501,21 @@ function syncLabels() {
     if (quer && !tem) grupo.addLayer(r.t); else if (!quer && tem) grupo.removeLayer(r.t);
   }
   syncing = false;
+  setTimeout(desembaralharRotulos);   // depois do posicionamento dos rótulos; rAF não roda em aba em segundo plano
+}
+/* nomes sobrepostos: fica o do município com mais vias (os da base antes dos sem dados); os outros se escondem
+   até haver espaço, num zoom maior */
+function desembaralharRotulos() {
+  const ocupados = [];
+  const peso = ([c, r]) => c === selected ? Infinity : r.peso;
+  const visiveis = Object.entries(rotulos).filter(([, r]) => r.t.getElement()?.isConnected).sort((a, b) => peso(b) - peso(a));
+  for (const [, r] of visiveis) {
+    const el = r.t.getElement();
+    el.style.visibility = '';
+    const b = el.getBoundingClientRect();
+    const bate = ocupados.some(o => b.left < o.right + 3 && b.right > o.left - 3 && b.top < o.bottom + 1 && b.bottom > o.top - 1);
+    if (bate) el.style.visibility = 'hidden'; else ocupados.push(b);
+  }
 }
 
 /* só o limite municipal é clicável: áreas urbanas e vias deixam o clique passar */

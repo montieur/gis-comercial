@@ -123,7 +123,7 @@ No botão de camadas (canto superior direito do mapa):
 ![Vias transitáveis no centro de Caruaru](docs/img/04_vias_zoom.png)
 *Zoom no centro de Caruaru: cada linha vermelha é um trecho de via transitável dentro da mancha urbana.*
 
-### Baixar dados GIS (Shapefile, KML e KMZ)
+### Baixar dados GIS (Shapefile e KMZ)
 
 No detalhe de qualquer município da base aparece o cartão **Baixar dados GIS**, com os arquivos prontos para QGIS, ArcGIS e Google Earth. Eles ficam guardados no **Google Drive** do projeto, numa pasta por estado e por município:
 
