@@ -45,9 +45,21 @@ jobs:
         id: fila
         if: steps.cfg.outputs.ok == '1'
         run: |
-          n=$(curl -sf "$SUPABASE_URL/rest/v1/gc_pedidos?select=id&status=in.(fila,processando)&limit=1" \
-                -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
-              | python3 -c 'import sys, json; print(len(json.load(sys.stdin)))')
+          set -o pipefail
+          url="$SUPABASE_URL/rest/v1/gc_pedidos?select=id&status=in.(fila,processando)&limit=1"
+          for t in 1 2 3; do
+            code=$(curl -s --max-time 20 -o resp.json -w '%{http_code}' "$url" \
+                   -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY") || code=000
+            [ "$code" = "200" ] && break
+            echo "::warning::Supabase respondeu HTTP $code (tentativa $t/3): $(head -c 200 resp.json 2>/dev/null)"
+            sleep 10
+          done
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase indisponível (HTTP $code). Projeto pausado ou segredos inválidos?"
+            echo "n=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          n=$(python3 -c 'import json; print(len(json.load(open("resp.json"))))')
           echo "Pedidos ativos: $n"
           echo "n=$n" >> "$GITHUB_OUTPUT"
 
