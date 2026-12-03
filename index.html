@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="manual.css">
 <link rel="stylesheet" href="base.css">
 <script src="manual.js"></script>
-<script src="data.js?v=225d7367"></script>
+<script src="data.js?v=81466d7f"></script>
 <style>
 :root{
   --bg:#f3f5f8; --panel:#ffffff; --sunk:#f6f8fa; --ink:#18212b; --ink-2:#3d4955; --muted:#6b7785; --line:#e3e7ec;
@@ -532,20 +532,49 @@ map.getPane('vias').style.pointerEvents = 'none';
 const viaRenderer = L.canvas({padding: .3, pane: 'vias'});
 const viasGroup = L.layerGroup().addTo(map);
 const viaCache = {};
-function viaLayer(code) {
-  return viaCache[code] ??= L.layerGroup((D.vias[code] || []).map(([, , flat]) => {
-    const ll = []; for (let i = 0; i < flat.length; i += 2) ll.push([flat[i + 1], flat[i]]);
-    return L.polyline(ll, {renderer: viaRenderer, interactive: false, color: css('--via'), weight: 1.3, opacity: .9});
-  }));
+/* vias de cada município em blocos, cada bloco uma só polilinha, e só os blocos que aparecem na tela entram no mapa:
+   em cidade grande (São Paulo tem ~127 mil trechos) uma camada por trecho deixava arrasto e zoom lentos.
+   Abaixo do zoom 13 vale uma versão simplificada, em blocos maiores: pontos e trechos menores que ~1 pixel caem. */
+const NIVEIS = {det: {bloco: .02, tol: 0, kmMin: 0}, res: {bloco: .08, tol: .0004, kmMin: .04}};
+function viaLayer(code, nivel) {
+  const cache = viaCache[code] ??= {};
+  if (cache[nivel]) return cache[nivel];
+  const {bloco, tol, kmMin} = NIVEIS[nivel], blocos = {};
+  for (const [, km, flat] of D.vias[code] || []) {
+    if (km < kmMin) continue;
+    const ll = [[flat[1], flat[0]]], n = flat.length;
+    for (let i = 2; i < n; i += 2) {
+      const [y0, x0] = ll[ll.length - 1];
+      if (i === n - 2 || Math.abs(flat[i] - x0) > tol || Math.abs(flat[i + 1] - y0) > tol) ll.push([flat[i + 1], flat[i]]);
+    }
+    (blocos[Math.floor(flat[0] / bloco) + ':' + Math.floor(flat[1] / bloco)] ??= []).push(ll);
+  }
+  return cache[nivel] = Object.values(blocos).map(linhas => {
+    const l = L.polyline(linhas, {renderer: viaRenderer, interactive: false, color: css('--via'), weight: 1.3, opacity: .9});
+    return {l, b: l.getBounds()};
+  });
 }
+function descartarVias(code) { Object.values(viaCache[code] || {}).flat().forEach(x => viasGroup.removeLayer(x.l)); delete viaCache[code]; }
+/* vias da base de origem ficam em dados/vias/<código>.json: só são baixadas quando aparecem no mapa ou no relatório */
+const viasPend = {};
+window.garantirVias = code => D.vias[code] || !D.viasArq?.[code] ? Promise.resolve()
+  : (viasPend[code] ??= fetch(`dados/vias/${code}.json?v=${D.viasArq[code]}`).then(r => r.ok ? r.json() : null)
+      .then(p => { if (p && !D.vias[code]) D.vias[code] = p.vias; }).catch(() => {}).finally(() => delete viasPend[code]));
 function refreshVias() {
   if (!map.hasLayer(viasGroup)) return;
-  const b = map.getBounds(), z = map.getZoom();
+  const b = map.getBounds(), z = map.getZoom(), tela = b.pad(.3);   // mesma folga do canvas
   CO.forEach(m => {
     const want = z >= 11 ? b.intersects(munBounds[m.c]) : m.c === selected;
-    const lyr = viaLayer(m.c);
-    if (want && !viasGroup.hasLayer(lyr)) viasGroup.addLayer(lyr);
-    if (!want && viasGroup.hasLayer(lyr)) viasGroup.removeLayer(lyr);
+    if (want && !D.vias[m.c]) { if (D.viasArq?.[m.c]) garantirVias(m.c).then(refreshVias); return; }
+    if (!want && !viaCache[m.c]) return;
+    for (const nivel in NIVEIS) {
+      const usar = want && nivel === (z >= 13 ? 'det' : 'res');
+      if (!usar && !viaCache[m.c]?.[nivel]) continue;
+      viaLayer(m.c, nivel).forEach(({l, b: bb}) => {
+        const on = usar && tela.intersects(bb);
+        if (on !== viasGroup.hasLayer(l)) on ? viasGroup.addLayer(l) : viasGroup.removeLayer(l);
+      });
+    }
   });
 }
 map.on('moveend zoomend', syncLabels);
@@ -828,9 +857,9 @@ $('prevBase').onchange = async e => {   // troca o mapa base e refaz o relatóri
 prevDlg.addEventListener('cancel', e => { e.preventDefault(); fecharPrevia(); });
 
 </script>
-<script src="relatorio.js?v=92c17e24"></script>
+<script src="relatorio.js?v=5329f862"></script>
 <script src="config.js?v=1887e0c8"></script>
-<script src="base.js?v=665b4fa0"></script>
+<script src="base.js?v=676e4712"></script>
 <script>
 const pdfErro = e => { console.error(e); toast('Não foi possível gerar o PDF: ' + e.message, 5000); };
 /* ===== Relatório de municípios selecionados (PDF único) ===== */

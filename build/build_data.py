@@ -112,7 +112,24 @@ for cd, r in revs.items():   # manchas remedidas com as vias novas
         {"CD_MUN": cd, "municipio": nome, "distrito": rotulo(x), "area_km2": x["area_km2"],
          "vias_km": x["vias_km"]} for x in r["manchas"]]
 
-data = {"mun": mun, "urb": urb, "viaNames": names, "vias": vias, "distritos": distritos,
+# vias: um arquivo por município (dados/vias/<código>.json), baixado só quando o mapa ou o relatório precisa.
+# Eram ~85% do data.js e atrasavam a primeira tela; no data.js fica só a versão de cada arquivo (cache).
+VIAS_DIR = SITE / "dados" / "vias"
+shutil.rmtree(VIAS_DIR, ignore_errors=True)
+VIAS_DIR.mkdir(parents=True)
+vias_arq = {}
+for cd, lista in vias.items():
+    nomes, idx, segs = [], {}, []
+    for ni, km, flat in lista:
+        nm = names[ni]
+        if nm not in idx:
+            idx[nm] = len(nomes); nomes.append(nm)
+        segs.append([idx[nm], km, flat])
+    txt = json.dumps({"viaNames": nomes, "vias": segs}, ensure_ascii=False, separators=(",", ":"))
+    (VIAS_DIR / f"{cd}.json").write_text(txt, encoding="utf-8")
+    vias_arq[cd] = hashlib.sha1(txt.encode()).hexdigest()[:8]
+
+data = {"mun": mun, "urb": urb, "vias": {}, "viasArq": vias_arq, "distritos": distritos,
         "gerado": __import__("datetime").date.today().isoformat()}
 js = "window.CONIAPE_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
 (SITE / "data.js").write_text(js, encoding="utf-8")

@@ -6,7 +6,7 @@ de atualização das fontes (IBGE e OpenStreetMap) funciona para eles também.
     python -X utf8 semear_base.py             # só monta os arquivos em dados/_semente (confira antes de enviar)
     python -X utf8 semear_base.py --enviar    # envia ao Supabase (SUPABASE_URL e SUPABASE_SERVICE_KEY no ambiente)
 
-Entradas: data.js (dados atuais do mapa) e 00_osm_download/*_osm_vias_transitavel.geojson (só o final do arquivo, que
+Entradas: data.js e dados/vias/*.json (dados atuais do mapa) e 00_osm_download/*_osm_vias_transitavel.geojson (só o final do arquivo, que
 guarda o horário da base do OSM usada na extração).
 """
 import argparse
@@ -73,12 +73,9 @@ def main(enviar):
         cd = m["c"]
         rev = revs.get(cd, {})
         urbs = [u for u in D["urb"] if u["c"] == cd]
-        nomes, idx, vias = [], {}, []
-        for ni, km, flat in D["vias"].get(cd, []):
-            nome = D["viaNames"][ni]
-            if nome not in idx:
-                idx[nome] = len(nomes); nomes.append(nome)
-            vias.append([idx[nome], km, flat])
+        arq = SITE / "dados" / "vias" / f"{cd}.json"   # build_data.py grava as vias de cada município à parte
+        pv = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {"viaNames": [], "vias": []}
+        nomes, vias = pv["viaNames"], pv["vias"]
         base = base_osm(pastas.get(cd, ""), cd)
         if not base:
             sem_base.append(m["n"])

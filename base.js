@@ -125,7 +125,7 @@
     D.urb = D.urb.filter(u => u.c !== cd).concat(p.urb);
     p.urb.forEach(u => urbLayer.addData({type: 'Feature', properties: u, geometry: u.g}));
     D.vias[cd] = p.vias;
-    if (viaCache[cd]) { viasGroup.removeLayer(viaCache[cd]); delete viaCache[cd]; }
+    descartarVias(cd);
     D.distritos = D.distritos.filter(d => d.CD_MUN !== cd).concat(p.distritos);
     reconstruir(); refreshVias();
     if (selected === cd) renderDetail(m);

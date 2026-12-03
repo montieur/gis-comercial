@@ -152,7 +152,8 @@ async function paginaMunicipio(doc, m) {
   const uf = m.uf || 'PE';
   pdfHeader(doc, `GIS Comercial · ${m.n} – ${uf}`, `Código IBGE ${m.c}` + (m.rgi ? ` · Região imediata de ${m.rgi}` : '') + (m.rgint ? ` · Região intermediária de ${m.rgint}` : ''));
   const urbs = D.urb.filter(u => u.c === m.c);
-  const vias = (D.vias[m.c] || []).map(([, , f]) => { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); return p; });
+  await window.garantirVias?.(m.c);   // vias da base de origem: arquivo próprio, baixado sob demanda
+  const vias =(D.vias[m.c] || []).map(([, , f]) => { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); return p; });
   await drawMap(doc, {x: 14, y: 28, w: 182, h: 120}, [
     {geoms: D.mun.filter(x => x.c !== m.c).map(x => x.g), stroke: corVizinhos(), lw: .15},   // vizinhos
     {geoms: urbs.map(u => u.g), stroke: [222, 105, 30], fill: [232, 118, 44], fillOp: .32, lw: .25},
